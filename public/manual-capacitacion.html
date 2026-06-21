@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual de Capacitación — INVERSIONES NELCAMP C.A.</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    /* Botón flotante para imprimir/PDF */
+    .print-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-top: 2px solid #16a34a;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 1000;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+    }
+
+    .print-bar .btn-download {
+      background: #16a34a;
+      color: white;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .print-bar .btn-download:hover {
+      background: #15803d;
+    }
+
+    .print-bar .btn-secondary {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .print-bar .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .print-bar .info {
+      color: #94a3b8;
+      font-size: 12px;
+    }
+
+    /* Espacio para el botón fijo */
+    body {
+      padding-bottom: 80px;
+    }
+
+    @media print {
+      .print-bar { display: none !important; }
+      body { padding-bottom: 0; }
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* PORTADA */
+    .cover {
+      background: linear-gradient(135deg, #16a34a, #15803d, #14532d);
+      color: white;
+      border-radius: 16px;
+      padding: 60px 40px;
+      margin-bottom: 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 200px;
+      height: 200px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      left: -40px;
+      width: 150px;
+      height: 150px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+
+    .cover h1 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .cover .icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .cover h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      opacity: 0.9;
+      position: relative;
+    }
+
+    .cover .info {
+      font-size: 13px;
+      opacity: 0.8;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      position: relative;
+    }
+
+    .cover .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    /* TABLA DE CONTENIDO */
+    .toc {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 30px;
+    }
+
+    .toc h3 {
+      font-size: 18px;
+      color: #16a34a;
+      margin-bottom: 16px;
+    }
+
+    .toc ol {
+      list-style: none;
+      counter-reset: toc-counter;
+    }
+
+    .toc ol li {
+      counter-increment: toc-counter;
+      padding: 6px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13px;
+    }
+
+    .toc ol li::before {
+      content: counter(toc-counter) ". ";
+      font-weight: 700;
+      color: #16a34a;
+      margin-right: 6px;
+    }
+
+    .toc ol li a {
+      color: #1e293b;
+      text-decoration: none;
+    }
+
+    .toc ol li a:hover {
+      color: #16a34a;
+    }
+
+    /* SECCIONES */
+    .section {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 20px;
+    }
+
+    .section h2 {
+      font-size: 22px;
+      color: #16a34a;
+      border-bottom: 3px solid #16a34a;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    .section h3 {
+      font-size: 17px;
+      color: #15803d;
+      margin: 20px 0 10px;
+    }
+
+    .section h4 {
+      font-size: 14px;
+      color: #475569;
+      margin: 14px 0 6px;
+      font-weight: 700;
+    }
+
+    .section p {
+      margin-bottom: 10px;
+    }
+
+    .section ul, .section ol {
+      margin: 8px 0 12px 20px;
+    }
+
+    .section li {
+      margin-bottom: 4px;
+    }
+
+    /* TABLAS */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 13px;
+    }
+
+    th {
+      background: #f0fdf4;
+      color: #15803d;
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 12px;
+      border: 1px solid #bbf7d0;
+    }
+
+    td {
+      padding: 6px 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    /* CAJAS DESTACADAS */
+    .tip {
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+
+    .warning {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+
+    .danger {
+      background: #fff1f2;
+      border-left: 4px solid #ef4444;
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+
+    /* PASOS */
+    .step {
+      display: flex;
+      gap: 12px;
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .step-number {
+      background: #16a34a;
+      color: white;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .step-content {
+      flex: 1;
+    }
+
+    /* BOTONES DE ACCIÓN */
+    .btn-sample {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 2px;
+    }
+
+    .btn-green {
+      background: #16a34a;
+      color: white;
+    }
+
+    .btn-gray {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .btn-red {
+      background: #ef4444;
+      color: white;
+    }
+
+    /* KPI CARD SAMPLE */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .kpi-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .kpi-card .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .kpi-card .value {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1e293b;
+      margin-top: 4px;
+    }
+
+    .kpi-card .value.green { color: #16a34a; }
+    .kpi-card .value.amber { color: #d97706; }
+    .kpi-card .value.rose { color: #e11d48; }
+    .kpi-card .value.blue { color: #2563eb; }
+
+    /* VISTA PREVIA ICONOS */
+    .icon-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    .icon-item {
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #94a3b8;
+      font-size: 12px;
+    }
+
+    /* PRINT */
+    @media print {
+      body {
+        background: white;
+        font-size: 12px;
+      }
+      .page {
+        max-width: 100%;
+        padding: 0;
+      }
+      .cover {
+        padding: 40px 30px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .section {
+        page-break-inside: avoid;
+        border: 1px solid #ddd;
+      }
+      table {
+        font-size: 11px;
+      }
+      .kpi-grid {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- PORTADA -->
+    <div class="cover">
+      <div class="icon">🥬</div>
+      <h1>MANUAL DE CAPACITACIÓN</h1>
+      <h2>Sistema de Gestión Integral</h2>
+      <div style="font-size: 24px; font-weight: 800; letter-spacing: 2px; position: relative;">INVERSIONES NELCAMP C.A.</div>
+      <div class="info">
+        <div>Versión 1.0 — 2025</div>
+        <div class="badge">📚 Documento para todo el personal</div>
+      </div>
+    </div>
+
+    <!-- TABLA DE CONTENIDO -->
+    <div class="toc">
+      <h3>📋 Índice de Contenido</h3>
+      <ol>
+        <li><a href="#s1">Introducción al Sistema</a></li>
+        <li><a href="#s2">Acceso al Sistema (Login)</a></li>
+        <li><a href="#s3">Dashboard — Panel Principal</a></li>
+        <li><a href="#s4">Gestión de Inventario</a></li>
+        <li><a href="#s5">Registro de Ventas</a></li>
+        <li><a href="#s6">Módulo de Proveedores</a></li>
+        <li><a href="#s7">Reportes (Solo Gerente)</a></li>
+        <li><a href="#s8">Gestión de Usuarios (Solo Gerente)</a></li>
+        <li><a href="#s9">Configuración de Moneda (Tasa de Cambio)</a></li>
+        <li><a href="#s10">Consejos, Errores Comunes y Soporte</a></li>
+      </ol>
+    </div>
+
+    <!-- SECCIÓN 1 -->
+    <div class="section" id="s1">
+      <h2>1. Introducción al Sistema</h2>
+      
+      <h3>¿Qué es este sistema?</h3>
+      <p>Es una aplicación web diseñada para <strong>digitalizar y profesionalizar</strong> la gestión diaria de <strong>INVERSIONES NELCAMP C.A.</strong> Reemplaza los cuadernos físicos y hojas de Excel con herramientas digitales que se actualizan en tiempo real.</p>
+
+      <h3>¿Qué puedo hacer con él?</h3>
+      <ul>
+        <li>✅ Registrar entrada y salida de mercancía</li>
+        <li>✅ Controlar el inventario disponible</li>
+        <li>✅ Facturar ventas a los clientes</li>
+        <li>✅ Llevar control de <strong>proveedores</strong> (nombre del proveedor, producto que dejó, kilos/cestas/sacos, precio de llegada, si ya se le pagó o está pendiente, fecha de llegada)</li>
+        <li>✅ Ver reportes de rentabilidad (solo gerente)</li>
+        <li>✅ Gestionar usuarios del sistema (solo gerente)</li>
+        <li>✅ Ver precios en <strong>Dólares (USD)</strong> y <strong>Bolívares Soberanos (Bs.S.)</strong></li>
+      </ul>
+
+      <h3>Roles del sistema</h3>
+      <table>
+        <tr>
+          <th>Rol</th>
+          <th>Acceso</th>
+          <th>¿Qué puede hacer?</th>
+        </tr>
+        <tr>
+          <td>👑 <strong>Gerente</strong></td>
+          <td>Total</td>
+          <td>Inventario, Ventas, Proveedores (crear/editar/eliminar), Reportes, Usuarios</td>
+        </tr>
+        <tr>
+          <td>👤 <strong>Empleado</strong></td>
+          <td>Parcial</td>
+          <td>Inventario, Ventas, Proveedores (solo ver y registrar pagos)</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- SECCIÓN 2 -->
+    <div class="section" id="s2">
+      <h2>2. Acceso al Sistema (Login)</h2>
+
+      <h3>2.1 Cómo ingresar</h3>
+      <ol>
+        <li>Abra el navegador web (Chrome, Edge, Firefox)</li>
+        <li>Vaya a la dirección que le proporcionó el administrador</li>
+        <li>Aparecerá la <strong>pantalla de inicio de sesión</strong></li>
+      </ol>
+
+      <h3>2.2 Pantalla de Login</h3>
+      <p>La pantalla se divide en dos partes:</p>
+      <ul>
+        <li><strong>Lado izquierdo (verde):</strong> Logo, nombre de la empresa, descripción del sistema y estadísticas</li>
+        <li><strong>Lado derecho:</strong> Formulario para iniciar sesión + tarjetas de "Acceso rápido"</li>
+      </ul>
+
+      <h3>2.3 Credenciales del sistema</h3>
+      <table>
+        <tr>
+          <th>Nombre</th>
+          <th>Rol</th>
+          <th>Email</th>
+          <th>Contraseña</th>
+        </tr>
+        <tr>
+          <td>Juan Rodríguez</td>
+          <td>👑 Gerente</td>
+          <td>gerente@fruteria.com</td>
+          <td>gerente123</td>
+        </tr>
+        <tr>
+          <td>María González</td>
+          <td>👤 Empleado</td>
+          <td>empleado@fruteria.com</td>
+          <td>emp123</td>
+        </tr>
+      </table>
+
+      <div class="warning">⚠️ Cambie estas contraseñas en el módulo de Usuarios después del primer inicio de sesión.</div>
+
+      <h3>2.4 Método 1 — Inicio de sesión manual</h3>
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">Escriba su <strong>correo electrónico</strong> en el campo de texto</div>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">Escriba su <strong>contraseña</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">Presione el botón <span class="btn-sample btn-green">Iniciar sesión</span></div>
+      </div>
+
+      <h3>2.5 Método 2 — Acceso rápido (para pruebas)</h3>
+      <ol>
+        <li>Haga clic en la tarjeta <strong>"Gerente"</strong> o <strong>"Empleado"</strong></li>
+        <li>Las credenciales se llenarán automáticamente</li>
+        <li>Presione <span class="btn-sample btn-green">Iniciar sesión</span></li>
+      </ol>
+
+      <h3>2.6 Cómo cerrar sesión</h3>
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">En la esquina <strong>superior derecha</strong>, haga clic en su avatar/foto de perfil</div>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">Se abrirá un menú desplegable</div>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">Haga clic en <strong>"Cerrar sesión"</strong></div>
+      </div>
+
+      <div class="danger">🔒 Siempre cierre sesión cuando termine de usar el sistema, especialmente en computadoras compartidas.</div>
+    </div>
+
+    <!-- SECCIÓN 3 -->
+    <div class="section" id="s3">
+      <h2>3. Dashboard — Panel Principal</h2>
+
+      <h3>¿Qué es el Dashboard?</h3>
+      <p>Es la <strong>página principal</strong> que ve al ingresar. Muestra un resumen visual del estado del negocio.</p>
+
+      <h3>Elementos del Dashboard</h3>
+
+      <h4>🟢 Saludo personalizado</h4>
+      <p>"¡Bienvenido/a, [Nombre]! 👋" con la fecha actual en español.</p>
+
+      <h4>🔴 Alertas importantes</h4>
+      <ul>
+        <li><strong>Stock CRÍTICO:</strong> Productos con 2 o menos unidades disponibles</li>
+        <li><strong>Proveedores vencidos:</strong> Facturas de proveedores con más de 30 días sin pagar</li>
+      </ul>
+
+      <h4>📊 Indicadores (KPIs)</h4>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="label">📈 Ingresos Hoy</div>
+          <div class="value green">$125.00</div>
+          <div style="font-size: 11px; color: #94a3b8;">Bs.S. 6.250,00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">🛒 Ventas Hoy</div>
+          <div class="value blue">5</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">⚠️ Stock Bajo</div>
+          <div class="value rose">3</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">🚚 Deuda Proveedores</div>
+          <div class="value amber">$450.00</div>
+          <div style="font-size: 11px; color: #94a3b8;">Bs.S. 22.500,00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">🎫 Ticket Promedio</div>
+          <div class="value">$25.00</div>
+          <div style="font-size: 11px; color: #94a3b8;">Bs.S. 1.250,00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">👥 Clientes Activos</div>
+          <div class="value green">12</div>
+        </div>
+      </div>
+
+      <div class="tip">💡 Cada indicador muestra el valor en USD$ y debajo en Bs.S. según la tasa de cambio configurada.</div>
+
+      <h4>📈 Gráficas</h4>
+      <ul>
+        <li><strong>Ventas Últimos 7 Días:</strong> Gráfica de barras con los ingresos diarios de la semana</li>
+        <li><strong>Ventas por Categoría:</strong> Gráfica de pastel que muestra qué categoría (Frutas, Verduras, Víveres) genera más ingresos</li>
+      </ul>
+
+      <h4>📋 Últimas Ventas</h4>
+      <p>Tabla con las 5 ventas más recientes: N° de venta, fecha, cliente, productos, total, estado.</p>
+    </div>
+
+    <!-- SECCIÓN 4 -->
+    <div class="section" id="s4">
+      <h2>4. Gestión de Inventario</h2>
+
+      <h3>¿Qué puedo hacer aquí?</h3>
+      <ul>
+        <li>✅ Ver todos los productos disponibles</li>
+        <li>✅ Registrar entrada de nueva mercancía</li>
+        <li>✅ Ajustar el stock manualmente (por conteo, daño, pérdida)</li>
+        <li>✅ Exportar inventario a Excel o PDF</li>
+        <li>✅ Filtrar y buscar productos por nombre o categoría</li>
+        <li>✅ Ver alertas de productos con stock bajo</li>
+      </ul>
+
+      <h3>Botones de acción</h3>
+      <div class="icon-row">
+        <span class="icon-item"><span class="btn-sample btn-green">➕ Entrada Mercancía</span> — Registrar nueva mercancía</span>
+        <span class="icon-item"><span class="btn-sample btn-gray">⚙️ Registro Manual</span> — Ajustar stock</span>
+        <span class="icon-item"><span class="btn-sample btn-gray">📥 Excel</span> — Exportar a Excel</span>
+        <span class="icon-item"><span class="btn-sample btn-gray">📄 PDF</span> — Exportar a PDF</span>
+      </div>
+
+      <h3>Columnas de la tabla</h3>
+      <table>
+        <tr><th>Columna</th><th>Descripción</th></tr>
+        <tr><td>Producto</td><td>Nombre del producto + categoría (abajo en pequeño)</td></tr>
+        <tr><td>Unidad</td><td>kg, unidad, bolsa, botella, manojo</td></tr>
+        <tr><td>Stock</td><td>Cantidad actual 🔴 rojo si está por debajo del mínimo</td></tr>
+        <tr><td>Mín.</td><td>Mínimo recomendado</td></tr>
+        <tr><td>Precio Costo</td><td>Cuánto nos costó comprarlo (USD y Bs.S.)</td></tr>
+        <tr><td>Precio Venta</td><td>A cómo lo vendemos (USD y Bs.S.)</td></tr>
+        <tr><td>Margen %</td><td>🟢 Verde >30% / 🟠 Ámbar 20-30% / 🔴 Rojo <20%</td></tr>
+        <tr><td>Acciones</td><td>⬆️ Entrada / ⚙️ Ajuste / 🗑️ Eliminar (solo gerente)</td></tr>
+      </table>
+
+      <h3>Cómo registrar Entrada de Mercancía</h3>
+      <div class="step"><div class="step-number">1</div><div class="step-content">Haga clic en <span class="btn-sample btn-green">Entrada Mercancía</span></div></div>
+      <div class="step"><div class="step-number">2</div><div class="step-content">Seleccione el <strong>producto</strong> del menú desplegable</div></div>
+      <div class="step"><div class="step-number">3</div><div class="step-content">Escriba la <strong>cantidad</strong> que está ingresando</div></div>
+      <div class="step"><div class="step-number">4</div><div class="step-content">Opcional: escriba una nota (ej: "Compra a proveedor X")</div></div>
+      <div class="step"><div class="step-number">5</div><div class="step-content">Presione <span class="btn-sample btn-green">Registrar Entrada</span></div></div>
+      <div class="tip">✅ El stock se actualizará automáticamente y quedará registrado en la auditoría.</div>
+
+      <h3>Cómo hacer un Ajuste de Stock</h3>
+      <div class="step"><div class="step-number">1</div><div class="step-content">Haga clic en <span class="btn-sample btn-gray">Registro Manual</span></div></div>
+      <div class="step"><div class="step-number">2</div><div class="step-content">Seleccione el <strong>producto</strong></div></div>
+      <div class="step"><div class="step-number">3</div><div class="step-content">Escriba el <strong>nuevo stock</strong> (número exacto)</div></div>
+      <div class="step"><div class="step-number">4</div><div class="step-content">Seleccione la <strong>razón:</strong> Conteo / Daño / Pérdida / Otro</div></div>
+      <div class="step"><div class="step-number">5</div><div class="step-content">Presione <span class="btn-sample btn-green">Actualizar Stock</span></div></div>
+      <div class="warning">⚠️ Queda registrado en la auditoría quién hizo el cambio y por qué.</div>
+    </div>
+
+    <!-- SECCIÓN 5 -->
+    <div class="section" id="s5">
+      <h2>5. Registro de Ventas</h2>
+
+      <h3>¿Qué puedo hacer aquí?</h3>
+      <ul>
+        <li>✅ Registrar nuevas ventas (facturación)</li>
+        <li>✅ Ver historial de ventas</li>
+        <li>✅ Descargar recibo en PDF con membrete de la empresa</li>
+        <li>✅ Exportar ventas a Excel</li>
+        <li>✅ Filtrar por período (Hoy, 7 días, Mes, Todas)</li>
+      </ul>
+
+      <h3>Cómo registrar una Nueva Venta</h3>
+      <div class="step"><div class="step-number">1</div><div class="step-content">Haga clic en <span class="btn-sample btn-green">➕ Nueva Venta</span></div></div>
+      
+      <h4>Paso 2 — Seleccionar cliente</h4>
+      <ul>
+        <li>Seleccione un cliente existente del menú desplegable</li>
+        <li>O elija <strong>"➕ Otro / Cliente nuevo"</strong> y escriba el nombre</li>
+      </ul>
+
+      <h4>Paso 3 — Agregar productos</h4>
+      <ul>
+        <li>En la sección "Productos disponibles" verá todos los productos con stock</li>
+        <li>Haga <strong>clic en un producto</strong> para agregarlo al carrito</li>
+        <li>Cada clic suma una unidad al carrito</li>
+      </ul>
+
+      <h4>Paso 4 — Ajustar cantidades</h4>
+      <ul>
+        <li>Use los botones <strong>➖</strong> y <strong>➕</strong> para ajustar la cantidad</li>
+        <li>Haga clic en <strong>✖️</strong> para eliminar un producto del carrito</li>
+      </ul>
+
+      <div class="danger">🔴 No se puede vender más de lo disponible en stock. Si intenta, aparecerá una alerta roja.</div>
+
+      <h4>Paso 5 — Registrar</h4>
+      <ul>
+        <li>Verifique el total en USD y Bs.S.</li>
+        <li>Presione <span class="btn-sample btn-green">Registrar Venta</span></li>
+      </ul>
+
+      <div class="tip">✅ ¡Venta registrada! Se descuenta el stock automáticamente y puede descargar el recibo en PDF.</div>
+
+      <h3>Cómo descargar un Recibo</h3>
+      <ul>
+        <li>En la tabla de ventas, haga clic en <strong>📄 (Recibo)</strong></li>
+        <li>El PDF incluye: membrete, datos de venta, productos, total destacado y mensaje de agradecimiento</li>
+      </ul>
+
+      <h3>Columnas de la tabla de ventas</h3>
+      <table>
+        <tr><th>Columna</th><th>Descripción</th></tr>
+        <tr><td>Venta</td><td>N° de identificación (V001, V002...)</td></tr>
+        <tr><td>Fecha</td><td>Fecha de la venta</td></tr>
+        <tr><td>Cliente</td><td>Nombre del cliente</td></tr>
+        <tr><td>Productos</td><td>Chips con nombre y cantidad</td></tr>
+        <tr><td>Total</td><td>Monto total en USD + Bs.S.</td></tr>
+        <tr><td>Pago</td><td>Efectivo</td></tr>
+        <tr><td>Estado</td><td>Pagado / Pendiente</td></tr>
+        <tr><td>Acciones</td><td>👁️ Ver / 📄 Recibo / ✏️ Editar / 🗑️ Anular</td></tr>
+      </table>
+    </div>
+
+    <!-- SECCIÓN 6 -->
+    <div class="section" id="s6">
+      <h2>6. Módulo de Proveedores</h2>
+
+      <h3>¿Qué es este módulo?</h3>
+      <p>Lleva el <strong>control de la mercancía recibida de proveedores</strong> que se paga después (a crédito). Es como una "cuenta por pagar" a cada proveedor.</p>
+
+      <h3>¿Qué información se registra?</h3>
+      <table>
+        <tr><th>Campo</th><th>Ejemplo</th><th>¿Qué significa?</th></tr>
+        <tr><td>🏢 <strong>Nombre del Proveedor</strong></td><td>Distribuidora El Campo C.A.</td><td>Quién nos vendió la mercancía</td></tr>
+        <tr><td>📦 <strong>Producto</strong></td><td>Tomate Rojo</td><td>Qué producto nos dejó</td></tr>
+        <tr><td>⚖️ <strong>Cantidad</strong></td><td>50</td><td>Cuánto producto recibimos</td></tr>
+        <tr><td>📐 <strong>Unidad</strong></td><td>Kilos / Cestas / Sacos</td><td>Cómo se mide (kilos, cestas o sacos)</td></tr>
+        <tr><td>💵 <strong>Precio de llegada</strong></td><td>$1.20 por kilo</td><td>A cómo nos lo dejó el proveedor</td></tr>
+        <tr><td>💰 <strong>Total a pagar</strong></td><td>$60.00</td><td>Monto total de la factura</td></tr>
+        <tr><td>📅 <strong>Fecha de llegada</strong></td><td>15/11/2024</td><td>Cuándo llegó la mercancía</td></tr>
+        <tr><td>✅ <strong>Estado de pago</strong></td><td>Pendiente</td><td>Pagado / Parcial / Pendiente</td></tr>
+      </table>
+
+      <h3>Cómo registrar una recepción de proveedor</h3>
+      <div class="warning">⚠️ Solo disponible para Gerente</div>
+      
+      <div class="step"><div class="step-number">1</div><div class="step-content">Haga clic en <span class="btn-sample btn-green">➕ Nuevo Registro</span></div></div>
+      <div class="step"><div class="step-number">2</div><div class="step-content">Complete: <strong>Nombre del Proveedor</strong> — ej: "Distribuidora El Campo C.A."</div></div>
+      <div class="step"><div class="step-number">3</div><div class="step-content">Complete: <strong>Producto recibido</strong> — ej: "Tomate Rojo"</div></div>
+      <div class="step"><div class="step-number">4</div><div class="step-content">Complete: <strong>Cantidad</strong> y seleccione <strong>Unidad</strong> (Kilos / Cestas / Sacos)</div></div>
+      <div class="step"><div class="step-number">5</div><div class="step-content">Complete: <strong>Precio Unitario</strong> — ej: 1.20</div></div>
+      <div class="step"><div class="step-number">6</div><div class="step-content">Seleccione: <strong>Fecha de llegada</strong></div></div>
+      <div class="step"><div class="step-number">7</div><div class="step-content">Verá el <strong>"Total a pagar"</strong> calculado automáticamente</div></div>
+      <div class="step"><div class="step-number">8</div><div class="step-content">Presione <span class="btn-sample btn-green">Registrar Recepción</span></div></div>
+
+      <h3>Cómo registrar un pago a proveedor</h3>
+      <div class="step"><div class="step-number">1</div><div class="step-content">Busque el registro en la tabla y haga clic en <strong>💰 (Pago)</strong></div></div>
+      <div class="step"><div class="step-number">2</div><div class="step-content">Revise el resumen: Proveedor, Producto, Total, Ya pagado, Pendiente</div></div>
+      <div class="step"><div class="step-number">3</div><div class="step-content">Escriba el <strong>monto a pagar</strong> (máximo = pendiente)</div></div>
+      <div class="step"><div class="step-number">4</div><div class="step-content">Seleccione el <strong>método:</strong> Efectivo o Transferencia</div></div>
+      <div class="step"><div class="step-number">5</div><div class="step-content">Presione <span class="btn-sample btn-green">Registrar Pago</span></div></div>
+
+      <div class="tip">✅ El sistema actualiza automáticamente: aumenta lo pagado, disminuye lo pendiente y cambia el estado.</div>
+
+      <h3>Indicadores y filtros</h3>
+      <table>
+        <tr><th>Indicador</th><th>Descripción</th></tr>
+        <tr><td>💰 Total por Pagar</td><td>Suma de todo lo que debemos a proveedores</td></tr>
+        <tr><td>🚚 Envíos Pendientes</td><td>N° de facturas sin pagar completamente</td></tr>
+        <tr><td>⚠️ Vencidos (>30 días)</td><td>Facturas con más de 30 días sin pagar (solo gerente)</td></tr>
+      </table>
+
+      <p><strong>Filtros:</strong> Todos / Pendientes / Pagados / Vencidos</p>
+    </div>
+
+    <!-- SECCIÓN 7 -->
+    <div class="section" id="s7">
+      <h2>7. Reportes (Solo Gerente)</h2>
+
+      <div class="warning">⚠️ Esta sección solo está disponible para usuarios con rol de <strong>Gerente</strong>.</div>
+
+      <h3>¿Qué ofrece?</h3>
+      <p>Es el <strong>centro de inteligencia de negocio</strong>. Muestra indicadores financieros y gráficas para tomar decisiones informadas.</p>
+
+      <h3>Filtros disponibles</h3>
+      <ul>
+        <li><strong>Período:</strong> Seleccione fecha desde / hasta</li>
+        <li><strong>Categoría:</strong> Todas, Frutas, Verduras, Víveres</li>
+      </ul>
+
+      <h3>Indicadores (KPIs)</h3>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="label">📈 Ingresos</div><div class="value green">$450.00</div></div>
+        <div class="kpi-card"><div class="label">💵 Costo</div><div class="value">$270.00</div></div>
+        <div class="kpi-card"><div class="label">📊 Ganancia</div><div class="value green">$180.00</div></div>
+        <div class="kpi-card"><div class="label">📋 Margen</div><div class="value blue">40%</div></div>
+        <div class="kpi-card"><div class="label">🎫 Ticket Prom.</div><div class="value">$25.00</div></div>
+        <div class="kpi-card"><div class="label">🔢 Transacciones</div><div class="value">18</div></div>
+      </div>
+
+      <h3>Top Productos</h3>
+      <ul>
+        <li><strong>Gráfica de barras:</strong> Los 6 productos que más ingresos generaron</li>
+        <li><strong>Tabla:</strong> Ranking con unidades, ingresos, ganancia, margen (🟢 >40%, 🟠 20-40%, 🔴 <20%)</li>
+      </ul>
+
+      <h3>Análisis Diario</h3>
+      <ul>
+        <li><strong>Gráfica de línea:</strong> Evolución de ingresos día a día</li>
+        <li>Línea punteada gris = promedio del período</li>
+      </ul>
+
+      <h3>Distribución por Categoría</h3>
+      <ul>
+        <li><strong>Gráfica de pastel:</strong> % de ingresos por categoría</li>
+        <li><strong>Tabla:</strong> Categoría, ingresos, % del total</li>
+      </ul>
+
+      <h3>Estado de Proveedores</h3>
+      <ul>
+        <li>Total facturado, pagado, pendiente, % pagado</li>
+        <li>Tabla con todos los proveedores y su estado actual</li>
+      </ul>
+
+      <h3>Exportar Reporte Completo (Excel)</h3>
+      <p>Haga clic en <span class="btn-sample btn-green">📥 Exportar Excel</span></p>
+      <p>El archivo contiene <strong>5 hojas:</strong></p>
+      <ol>
+        <li>📋 Resumen — KPIs principales</li>
+        <li>📝 Detalle Ventas — Cada venta individual</li>
+        <li>🏆 Top Productos — Ranking de productos</li>
+        <li>🚚 Proveedores — Estado de cada proveedor</li>
+        <li>📅 Análisis Diario — Ingresos por día</li>
+      </ol>
+    </div>
+
+    <!-- SECCIÓN 8 -->
+    <div class="section" id="s8">
+      <h2>8. Gestión de Usuarios (Solo Gerente)</h2>
+
+      <div class="warning">⚠️ Esta sección solo está disponible para el <strong>Gerente</strong>.</div>
+
+      <h3>¿Qué puedo hacer aquí?</h3>
+      <ul>
+        <li>✅ Ver todos los usuarios del sistema</li>
+        <li>✅ Crear nuevos usuarios</li>
+        <li>✅ Cambiar el rol (Gerente / Empleado)</li>
+        <li>✅ Activar o desactivar usuarios</li>
+        <li>✅ Cambiar contraseñas</li>
+        <li>✅ Eliminar usuarios</li>
+      </ul>
+
+      <h3>Cómo crear un nuevo usuario</h3>
+      <div class="step"><div class="step-number">1</div><div class="step-content">Haga clic en <span class="btn-sample btn-green">➕ Nuevo Usuario</span></div></div>
+      <div class="step"><div class="step-number">2</div><div class="step-content">Complete: <strong>Nombre completo</strong></div></div>
+      <div class="step"><div class="step-number">3</div><div class="step-content">Complete: <strong>Correo electrónico</strong></div></div>
+      <div class="step"><div class="step-number">4</div><div class="step-content">Seleccione: <strong>Rol</strong> (Gerente o Empleado)</div></div>
+      <div class="step"><div class="step-number">5</div><div class="step-content">La <strong>contraseña</strong> se genera automáticamente</div></div>
+      <div class="step"><div class="step-number">6</div><div class="step-content">Presione <span class="btn-sample btn-green">Registrar Usuario</span></div></div>
+
+      <div class="danger">🔑 La contraseña solo se muestra una vez. ¡Compártala con el usuario de forma segura!</div>
+
+      <h3>Cómo cambiar el rol o estado</h3>
+      <ul>
+        <li><strong>Rol:</strong> Seleccione "Gerente" o "Empleado" en el selector de la tabla</li>
+        <li><strong>Estado:</strong> Haga clic en el botón para cambiar entre Activo 🟢 e Inactivo 🔴</li>
+      </ul>
+
+      <h3>Cómo cambiar la contraseña</h3>
+      <div class="step"><div class="step-number">1</div><div class="step-content">Haga clic en <strong>🔑</strong> en la columna de acciones</div></div>
+      <div class="step"><div class="step-number">2</div><div class="step-content">Complete: contraseña actual, nueva (mínimo 8 caracteres) y confirmación</div></div>
+      <div class="step"><div class="step-number">3</div><div class="step-content">Presione <span class="btn-sample btn-green">Actualizar</span></div></div>
+    </div>
+
+    <!-- SECCIÓN 9 -->
+    <div class="section" id="s9">
+      <h2>9. Configuración de Moneda (Tasa de Cambio)</h2>
+
+      <h3>¿Cómo funciona?</h3>
+      <p>Todos los montos se muestran en <strong>dos monedas:</strong></p>
+      <ul>
+        <li>💵 <strong>USD</strong> (Dólares americanos) — moneda base del sistema</li>
+        <li>💰 <strong>Bs.S.</strong> (Bolívares Soberanos) — calculado automáticamente según la tasa</li>
+      </ul>
+
+      <h3>Cómo cambiar la tasa de cambio</h3>
+      <div class="step"><div class="step-number">1</div><div class="step-content">En la parte superior derecha, busque el indicador: <strong>"1 USD = X.XX Bs.S."</strong></div></div>
+      <div class="step"><div class="step-number">2</div><div class="step-content">Haga <strong>clic</strong> sobre el indicador</div></div>
+      <div class="step"><div class="step-number">3</div><div class="step-content">Se abrirá un recuadro para editar la tasa</div></div>
+      <div class="step"><div class="step-number">4</div><div class="step-content">Escriba la <strong>nueva tasa</strong> (ej: si 1 USD = 50 Bs.S., escriba "50")</div></div>
+      <div class="step"><div class="step-number">5</div><div class="step-content">La tasa se guarda <strong>automáticamente</strong>. Verá un ejemplo en vivo.</div></div>
+
+      <div class="tip">💡 Se recomienda actualizar la tasa al inicio de cada jornada laboral.</div>
+
+      <h3>¿Dónde se aplica la tasa?</h3>
+      <p>En <strong>todas</strong> las pantallas del sistema:</p>
+      <ul>
+        <li>Dashboard (KPIs de ingresos, deudas)</li>
+        <li>Inventario (precios de costo y venta)</li>
+        <li>Ventas (totales de cada venta)</li>
+        <li>Proveedores (todos los montos)</li>
+        <li>Reportes (indicadores financieros)</li>
+      </ul>
+    </div>
+
+    <!-- SECCIÓN 10 -->
+    <div class="section" id="s10">
+      <h2>10. Consejos, Errores Comunes y Soporte</h2>
+
+      <h3>✅ Recomendaciones</h3>
+      <ul>
+        <li><strong>Registre las entradas de mercancía inmediatamente</strong> cuando llegue un proveedor</li>
+        <li><strong>Registre las ventas en el momento</strong> de recibir el pago</li>
+        <li><strong>Haga conteos físicos periódicos</strong> y ajuste el inventario si hay diferencias</li>
+        <li><strong>Revise el Dashboard cada mañana</strong> para ver alertas de stock bajo y proveedores vencidos</li>
+        <li><strong>Mantenga la tasa de cambio actualizada</strong> al inicio de cada día</li>
+        <li><strong>Use el filtro de "Solo stock bajo"</strong> para saber qué necesita comprar</li>
+      </ul>
+
+      <h3>❌ Errores comunes y soluciones</h3>
+      <table>
+        <tr><th>Error</th><th>Solución</th></tr>
+        <tr>
+          <td>Olvidar registrar una entrada de mercancía</td>
+          <td>Regístrela en el momento de recibirla, no lo deje para después</td>
+        </tr>
+        <tr>
+          <td>No actualizar la tasa de cambio</td>
+          <td>Revise la tasa al inicio del día y ajústela si cambió</td>
+        </tr>
+        <tr>
+          <td>Tratar de vender más de lo disponible</td>
+          <td>El sistema no lo permite. Revise el stock antes de facturar</td>
+        </tr>
+        <tr>
+          <td>No recordar la contraseña</td>
+          <td>Solicite al gerente que se la cambie en el módulo de Usuarios</td>
+        </tr>
+        <tr>
+          <td>Cerrar sesión sin guardar</td>
+          <td>No se preocupe, los datos se guardan automáticamente</td>
+        </tr>
+        <tr>
+          <td>Compartir contraseñas entre empleados</td>
+          <td>Cada usuario debe tener su propia cuenta. No comparta contraseñas</td>
+        </tr>
+      </table>
+
+      <h3>🔐 Seguridad</h3>
+      <ul>
+        <li>No comparta su contraseña con nadie</li>
+        <li>Cierre sesión al retirarse de la computadora</li>
+        <li>El gerente debe revisar periódicamente la actividad de los empleados</li>
+        <li>Si sospecha que alguien usó su cuenta, cambie la contraseña inmediatamente</li>
+      </ul>
+
+      <h3>🆘 Soporte Técnico</h3>
+      <p>Si encuentra algún problema o tiene dudas:</p>
+      <ul>
+        <li><strong>Contacte al Gerente</strong> del sistema</li>
+      </ul>
+
+      <div class="tip" style="margin-top: 24px;">
+        <strong>📌 Recuerde:</strong> Este sistema fue creado para facilitar su trabajo. 
+        Úselo con confianza y reporte cualquier error o mejora al gerente.
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <p><strong>INVERSIONES NELCAMP C.A.</strong> — Sistema de Gestión Integral</p>
+      <p>Manual de Capacitación v1.0 — Documento para uso interno</p>
+    </div>
+
+  </div>
+
+  <!-- BARRA FLOTANTE PARA IMPRIMIR / PDF -->
+  <div class="print-bar">
+    <div class="info">📚 Manual de Capacitación — INVERSIONES NELCAMP C.A.</div>
+    <button class="btn-download" onclick="window.print()">
+      🖨️ Guardar como PDF / Imprimir
+    </button>
+    <button class="btn-secondary" onclick="window.close()">
+      ✖️ Cerrar
+    </button>
+  </div>
+
+</body>
+</html>
